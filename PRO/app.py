@@ -11,7 +11,6 @@ from reportlab.lib.pagesizes import A4
 # ---------------- PAGE CONFIG ----------------
 st.set_page_config(
     page_title="IT Infrastructure Admin Panel",
-    page_icon="💻",
     layout="wide"
 )
 
@@ -127,7 +126,7 @@ if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 
 # ---------------- TITLE ----------------
-st.markdown('<div class="fade"><h1>💻 Smart IT Infrastructure Management</h1></div>', unsafe_allow_html=True)
+st.markdown('<div class="fade"><h1> Smart IT Infrastructure Management</h1></div>', unsafe_allow_html=True)
 st.markdown("---")
 
 # ---------------- LOGIN ----------------
@@ -160,7 +159,7 @@ if st.session_state.logged_in:
 
     # ---------------- CATALOG ----------------
     if menu == "Catalog":
-        st.subheader("📚 Asset Catalog")
+        st.subheader("Asset Catalog")
 
         with st.form("add_asset"):
             name = st.text_input("Asset Name")
@@ -182,11 +181,11 @@ if st.session_state.logged_in:
         df = pd.read_sql_query("SELECT * FROM assets", conn)
         st.dataframe(df, use_container_width=True, height=350)
 
-        st.markdown("### ✏ Manage Assets")
+        st.markdown("Manage Assets")
         col1, col2 = st.columns(2)
 
         with col1:
-            st.markdown("#### 🗑 Delete Asset")
+            st.markdown(" Delete Asset")
             delete_id = st.number_input("Enter Asset ID", min_value=1)
             if st.button("Delete Asset"):
                 c.execute("DELETE FROM assets WHERE id=?", (delete_id,))
@@ -195,7 +194,7 @@ if st.session_state.logged_in:
                 st.rerun()
 
         with col2:
-            st.markdown("#### 🔄 Update Status")
+            st.markdown("Update Status")
             edit_id = st.number_input("Enter Asset ID to Update", min_value=1, key="edit")
             new_status = st.selectbox("New Status", ["Active","Maintenance","Down"])
             if st.button("Update Status"):
